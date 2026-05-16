@@ -23,7 +23,7 @@
     </p>
     <div class="hero-actions-v2">
         <a href="{{ url_for('register') }}" class="btn-hero-primary">Create free account</a>
-        <a href="#" class="btn-hero-primary">See how it works</a>
+        <a href="#" class="btn-hero-primary" id="howItWorksBtn">See how it works</a>
     </div>
     <div class="hero-dashboard">
         <div class="dashboard-titlebar">
@@ -99,4 +99,54 @@
     </div>
 </section>
 
+<div class="video-modal-overlay" id="videoModal">
+    <div class="video-modal">
+        <button class="video-modal-close" id="videoModalClose">&times;</button>
+        <div class="video-modal-embed">
+            <iframe
+                id="videoFrame"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var modal    = document.getElementById('videoModal');
+    var frame    = document.getElementById('videoFrame');
+    var openBtn  = document.getElementById('howItWorksBtn');
+    var closeBtn = document.getElementById('videoModalClose');
+
+    function openModal(e) {
+        e.preventDefault();
+        frame.src = frame.dataset.src;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        frame.src = '';
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    });
+}());
+</script>
 {% endblock %}
